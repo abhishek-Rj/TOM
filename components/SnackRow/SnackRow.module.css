@@ -25,3 +25,22 @@
 .label {
   composes: snackLabel from "../Typography/Typography.module.css";
 }
+
+@media (max-width: 767.98px) {
+  .rules {
+    margin-top: 6px;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 8px;
+    padding: 22px 0 0;
+  }
+
+  .snack {
+    gap: 8px;
+  }
+}

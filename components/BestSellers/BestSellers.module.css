@@ -26,3 +26,29 @@
   column-gap: 72px;
   border-bottom: 1px solid var(--rule);
 }
+
+@media (max-width: 767.98px) {
+  .section {
+    padding: 44px 18px;
+  }
+
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 22px;
+  }
+
+  .all {
+    padding: 6px 0;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Outranks the global section[id] rule. */
+  .section[id] {
+    scroll-margin-top: 76px;
+  }
+}

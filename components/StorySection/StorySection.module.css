@@ -49,3 +49,28 @@
   margin: 36px auto 0;
   text-align: center;
 }
+
+@media (max-width: 767.98px) {
+  /* The top padding already clears the floating bar. */
+  .section {
+    padding: 96px 20px 32px;
+  }
+
+  .intro {
+    gap: 20px;
+  }
+
+  .frame {
+    margin-top: 20px;
+    padding: 8px;
+  }
+
+  .caption {
+    margin-top: 16px;
+  }
+
+  /* Outranks the global section[id] rule. */
+  .section[id] {
+    scroll-margin-top: 0;
+  }
+}

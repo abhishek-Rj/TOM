@@ -7,10 +7,29 @@
   background: var(--paper);
 }
 
+.hero {
+  width: 124px;
+  height: 124px;
+}
+
+.list {
+  width: 152px;
+  height: 152px;
+}
+
 .photo {
   display: block;
   width: 100%;
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
+}
+
+@media (max-width: 767.98px) {
+  .hero,
+  .list {
+    width: 88px;
+    height: 88px;
+    padding: 4px;
+  }
 }

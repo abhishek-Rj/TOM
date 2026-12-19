@@ -45,3 +45,26 @@
   composes: textLink from "../Typography/Typography.module.css";
   padding: 14px 0;
 }
+
+@media (max-width: 767.98px) {
+  .hero {
+    gap: 18px;
+    padding: 34px 16px 40px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-self: stretch;
+    gap: 18px;
+    margin-top: 4px;
+  }
+
+  .button {
+    align-self: stretch;
+    justify-content: center;
+  }
+
+  .story {
+    padding: 10px 0;
+  }
+}

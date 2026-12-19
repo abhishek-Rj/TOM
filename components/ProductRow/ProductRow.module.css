@@ -36,3 +36,24 @@
   composes: textLinkSmall from "../Typography/Typography.module.css";
   padding: 12px 0;
 }
+
+@media (max-width: 767.98px) {
+  .row {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 18px;
+    padding: 20px 0;
+  }
+
+  .body {
+    gap: 5px;
+  }
+
+  .buy {
+    gap: 16px;
+    margin-top: 0;
+  }
+
+  .add {
+    padding: 6px 0;
+  }
+}
