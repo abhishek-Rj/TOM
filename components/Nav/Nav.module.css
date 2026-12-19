@@ -1,5 +1,5 @@
 /*
- * One element, three states: data-state="top" | "compact" | "open".
+ * One element, two states: data-state="top" | "floating".
  * It is always fixed and always laid out the same way, so it can morph between them.
  */
 
@@ -41,18 +41,14 @@
     outline-color 320ms ease-out;
 }
 
-/* compact and open: detached, top left, inside the sari strap */
-.bar:not([data-state="top"]) {
+/* floating: detached, centred, inside the sari strap */
+.bar[data-state="floating"] {
   top: 16px;
-  left: calc(var(--border-w) + 16px);
-  width: 380px;
+  left: calc((100% - 1040px) / 2);
+  width: 1040px;
   height: 80px;
   border-width: 16px;
   outline-color: var(--paper);
-}
-
-.bar[data-state="open"] {
-  width: 1100px;
 }
 
 /* Only the inside of the frame is frosted. */
@@ -65,7 +61,7 @@
   transition: opacity 320ms ease-out;
 }
 
-.bar:not([data-state="top"]) .panel {
+.bar[data-state="floating"] .panel {
   opacity: 1;
 }
 
@@ -75,30 +71,6 @@
   }
 }
 
-/* Sits over the logo while compact, so a tap or Enter opens the bar. */
-.toggle {
-  display: none;
-  position: absolute;
-  z-index: 1;
-  top: 2px;
-  bottom: 2px;
-  left: 50%;
-  width: 220px;
-  margin-left: -110px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.bar:not([data-state="top"]) .toggle {
-  display: block;
-}
-
-.bar[data-state="open"] .toggle {
-  pointer-events: none;
-}
-
 .logo {
   composes: logo from "../Typography/Typography.module.css";
   position: relative;
@@ -106,7 +78,7 @@
   transition: font-size 320ms ease-out;
 }
 
-.bar:not([data-state="top"]) .logo {
+.bar[data-state="floating"] .logo {
   font-size: 32px;
 }
 
@@ -131,29 +103,18 @@
   right: 24px;
 }
 
-.bar:not([data-state="top"]) .start {
+.bar[data-state="floating"] .start {
   left: 16px;
 }
 
-.bar:not([data-state="top"]) .end {
-  right: 4px;
+.bar[data-state="floating"] .end {
+  right: 8px;
 }
 
-/* Links fade in after the width has changed. */
 .link {
   composes: navLink from "../Typography/Typography.module.css";
   white-space: nowrap;
   pointer-events: auto;
-  transition: opacity 240ms ease-out 280ms;
-}
-
-.bar[data-state="compact"] .link {
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity 100ms ease-out,
-    visibility 0s 100ms;
 }
 
 .cart {
@@ -168,8 +129,7 @@
 }
 
 /* The frame is red, so focus rings are drawn inside each control. */
-.bar:not([data-state="top"]) a:focus-visible,
-.toggle:focus-visible {
+.bar[data-state="floating"] a:focus-visible {
   outline: 2px solid var(--red);
   outline-offset: -2px;
 }
@@ -178,8 +138,7 @@
   .bar,
   .bar .panel,
   .bar .logo,
-  .bar .group,
-  .bar[data-state] .link {
+  .bar .group {
     transition: none;
   }
 }

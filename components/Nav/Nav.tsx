@@ -7,23 +7,15 @@ import styles from "./Nav.module.css";
 import { useHeaderState } from "./useHeaderState";
 
 export function Nav() {
-  const { state, sentinelRef, barRef, toggleRef, barProps, pressToggle } = useHeaderState();
+  const { state, sentinelRef } = useHeaderState();
 
   return (
     <>
       {/* Holds the header's place while it floats, so the page does not jump. */}
       <div className={styles.slot}>
         <div ref={sentinelRef} className={styles.sentinel} aria-hidden="true" />
-        <header ref={barRef} className={styles.bar} data-state={state} {...barProps}>
+        <header className={styles.bar} data-state={state}>
           <div className={styles.panel} aria-hidden="true" />
-          <button
-            ref={toggleRef}
-            type="button"
-            className={styles.toggle}
-            aria-label="Menu"
-            aria-expanded={state === "open"}
-            onClick={(event) => pressToggle(event.detail === 0)}
-          />
           <nav aria-label="Main" className={`${styles.group} ${styles.start}`}>
             <Link className={styles.link} href={links.home}>Home</Link>
             <a className={styles.link} href={links.about}>About Us</a>

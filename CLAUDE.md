@@ -42,7 +42,7 @@ docs/                    handoff notes
 | Typography | every shared text style (CSS only) |
 | SariPattern | the woven border SVG, shared by both borders |
 | SariSide / SariBand | 56px side strips / 48px and 24px bands |
-| Nav | header (`data-state` top, compact, open), top left floating bar from the first scroll, band |
+| Nav | header (`data-state` top or floating): shrinks to a centred 1040px bar on first scroll, band |
 | Hero, HeroPrint, SnackRow | headline and buttons, background print, photo row |
 | StorySection | warm section with the kitchen illustration |
 | BestSellers, ProductRow | two column list / one product |
