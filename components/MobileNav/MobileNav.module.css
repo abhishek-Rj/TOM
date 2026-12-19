@@ -1,0 +1,218 @@
+/*
+ * Phone header, one element in three states: data-state="top" | "floating" | "menu".
+ * Values from design/source/mobile.
+ */
+
+.phone {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .phone {
+    display: contents;
+  }
+}
+
+.slot {
+  position: relative;
+  height: 64px;
+}
+
+/* Scrolling past this strip makes the header float. */
+.sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  pointer-events: none;
+}
+
+.veil {
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  background: rgba(255, 252, 245, 0.55);
+  backdrop-filter: blur(5px);
+  cursor: pointer;
+}
+
+.bar {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  left: var(--border-w);
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--border-w));
+  height: 64px;
+  border: 0 solid transparent;
+  border-image: url("/images/pattern/nav-frame-mobile.svg") 8 round;
+  outline: 1px solid transparent;
+  background: var(--paper);
+  transition:
+    top 280ms ease-out,
+    left 280ms ease-out,
+    width 280ms ease-out,
+    height 280ms ease-out,
+    border-width 280ms ease-out;
+}
+
+.bar[data-state="floating"],
+.bar[data-state="menu"] {
+  top: 10px;
+  border-width: 8px;
+  outline-color: var(--paper);
+  background: transparent;
+}
+
+.bar[data-state="floating"] {
+  left: calc((100% - min(296px, 100% - 48px)) / 2);
+  width: min(296px, 100% - 48px);
+  height: 56px;
+}
+
+.bar[data-state="menu"] {
+  left: calc((100% - min(342px, 100% - 48px)) / 2);
+  width: min(342px, 100% - 48px);
+  height: min(540px, 100dvh - 20px);
+}
+
+/* Only the inside of the frame is frosted. */
+.panel {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background: rgba(255, 252, 245, 0.78);
+  backdrop-filter: blur(10px);
+}
+
+.bar[data-state="floating"] .panel,
+.bar[data-state="menu"] .panel {
+  display: block;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .panel {
+    background: rgba(255, 252, 245, 0.94);
+  }
+}
+
+.scroller {
+  position: relative;
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 8px 0 14px;
+  transition: height 280ms ease-out;
+}
+
+.bar[data-state="floating"] .row,
+.bar[data-state="menu"] .row {
+  height: 40px;
+  padding-right: 4px;
+}
+
+.logo {
+  composes: logo from "../Typography/Typography.module.css";
+  font-size: 32px;
+  white-space: nowrap;
+}
+
+.bar[data-state="floating"] .logo,
+.bar[data-state="menu"] .logo {
+  font-size: 26px;
+}
+
+.button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--red);
+  cursor: pointer;
+}
+
+.bar[data-state="floating"] .button,
+.bar[data-state="menu"] .button {
+  width: 44px;
+  height: 40px;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 24px;
+}
+
+.lines i {
+  display: block;
+  height: 2px;
+  background: var(--red);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 18px 0;
+}
+
+.item {
+  composes: menuItem from "../Typography/Typography.module.css";
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.item:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.item svg {
+  color: var(--red);
+}
+
+.action {
+  padding: 18px;
+}
+
+.cta {
+  composes: button from "../Typography/Typography.module.css";
+  display: flex;
+  justify-content: center;
+  background: var(--red);
+  color: var(--paper);
+}
+
+/* The frame is red, so focus rings are drawn inside each control. */
+.bar a:focus-visible,
+.button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: -2px;
+}
+
+.bar .cta:focus-visible {
+  outline-color: var(--paper);
+  outline-offset: -5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .row {
+    transition: none;
+  }
+}

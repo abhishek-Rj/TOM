@@ -10,7 +10,7 @@ export function Nav() {
   const { state, sentinelRef } = useHeaderState();
 
   return (
-    <>
+    <div className={styles.desktop}>
       {/* Holds the header's place while it floats, so the page does not jump. */}
       <div className={styles.slot}>
         <div ref={sentinelRef} className={styles.sentinel} aria-hidden="true" />
@@ -38,6 +38,6 @@ export function Nav() {
         </header>
       </div>
       <SariBand height={48} />
-    </>
+    </div>
   );
 }

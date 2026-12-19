@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
+import { MobileNav } from "@/components/MobileNav";
 import { Nav } from "@/components/Nav";
 import { SariSide } from "@/components/SariSide";
 import { bodyFont, logoFont, titleFont } from "./fonts";
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SariSide />
           <div className="column">
             <Nav />
+            <MobileNav />
             <main>{children}</main>
             <Footer />
           </div>

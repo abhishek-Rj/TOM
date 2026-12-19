@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38">
+  <!-- design/svg/pattern/nav-frame-*.svg as a 9-slice: 8px corners, 22px repeating edge. -->
+  <path fill="#A3261D" fill-rule="evenodd" d="M0 0H38V38H0Z M8 8V30H30V8Z"/>
+  <g fill="none" stroke="#FFFCF5" stroke-width="1.4">
+    <rect x="1.8" y="1.8" width="34.4" height="34.4"/>
+    <rect x="6.2" y="6.2" width="25.6" height="25.6"/>
+  </g>
+  <path fill="none" stroke="#FFFCF5" stroke-width="1.1" d="M19 .6 22.4 4 19 7.4 15.6 4Z M19 30.6 22.4 34 19 37.4 15.6 34Z M4 15.6 7.4 19 4 22.4 .6 19Z M34 15.6 37.4 19 34 22.4 30.6 19Z"/>
+  <g fill="#C79A2B"><circle cx="19" cy="4" r="1"/><circle cx="19" cy="34" r="1"/><circle cx="4" cy="19" r="1"/><circle cx="34" cy="19" r="1"/></g>
+</svg>
