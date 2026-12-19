@@ -1,4 +1,5 @@
 import { HeroPrint } from "@/components/HeroPrint";
+import { HERO_END_ID } from "@/lib/ids";
 import { SnackRow } from "@/components/SnackRow";
 import { links } from "@/lib/links";
 import type { Product } from "@/lib/products";
@@ -23,6 +24,7 @@ export function Hero({ products }: { products: Product[] }) {
         </div>
         <SnackRow products={products} />
       </section>
+      <div id={HERO_END_ID} className={styles.end} aria-hidden="true" />
     </div>
   );
 }

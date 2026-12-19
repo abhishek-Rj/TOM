@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26">
+  <!-- Sari band scaled to an 8px frame. 9-slice: 8px corners, 10px repeating edge. -->
+  <path fill="#A3261D" fill-rule="evenodd" d="M0 0H26V26H0Z M8 8V18H18V8Z"/>
+  <g fill="none" stroke="#FFFCF5" stroke-width="0.6">
+    <rect x="1" y="1" width="24" height="24"/>
+    <rect x="7" y="7" width="12" height="12"/>
+  </g>
+  <g fill="none" stroke="#C79A2B" stroke-width="0.4">
+    <rect x="2.3" y="2.3" width="21.4" height="21.4"/>
+    <rect x="5.7" y="5.7" width="14.6" height="14.6"/>
+  </g>
+  <g fill="#A3261D" stroke="#FFFCF5" stroke-width="0.7">
+    <path d="M13 1.6 15.4 4 13 6.4 10.6 4Z M13 19.6 15.4 22 13 24.4 10.6 22Z M4 10.6 6.4 13 4 15.4 1.6 13Z M22 10.6 24.4 13 22 15.4 19.6 13Z"/>
+    <path d="M4 1.6 6.4 4 4 6.4 1.6 4Z M22 1.6 24.4 4 22 6.4 19.6 4Z M4 19.6 6.4 22 4 24.4 1.6 22Z M22 19.6 24.4 22 22 24.4 19.6 22Z"/>
+  </g>
+  <g fill="#C79A2B">
+    <circle cx="13" cy="4" r="0.7"/><circle cx="13" cy="22" r="0.7"/><circle cx="4" cy="13" r="0.7"/><circle cx="22" cy="13" r="0.7"/>
+    <circle cx="4" cy="4" r="0.7"/><circle cx="22" cy="4" r="0.7"/><circle cx="4" cy="22" r="0.7"/><circle cx="22" cy="22" r="0.7"/>
+  </g>
+</svg>

@@ -1,9 +1,23 @@
-.header {
+/*
+ * One element, three states: data-state="top" | "compact" | "open".
+ */
+
+.slot {
+  height: 96px;
+}
+
+/* top: in the page, three columns */
+.bar {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   height: 96px;
   padding: 0 24px;
+}
+
+.panel,
+.toggle {
+  display: none;
 }
 
 .group {
@@ -18,10 +32,12 @@
 
 .link {
   composes: navLink from "../Typography/Typography.module.css";
+  white-space: nowrap;
 }
 
 .logo {
   composes: logo from "../Typography/Typography.module.css";
+  white-space: nowrap;
 }
 
 .cart {
@@ -32,4 +48,146 @@
   height: 44px;
   border: 1px solid #20191533;
   border-radius: 50%;
+}
+
+/* compact and open: the floating bar */
+.bar:not([data-state="top"]) {
+  position: fixed;
+  z-index: 10;
+  top: 16px;
+  right: 0;
+  left: 0;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  width: 340px;
+  height: 56px;
+  margin: 0 auto;
+  padding: 0;
+  border: 8px solid transparent;
+  border-image: url("/images/pattern/sari-frame.svg") 8 round;
+  outline: 1px solid var(--paper);
+  animation: drop 280ms ease-out;
+}
+
+.bar[data-state="open"] {
+  width: 1100px;
+  height: 64px;
+}
+
+@keyframes drop {
+  from {
+    top: -72px;
+  }
+}
+
+/* Only the inside of the frame is frosted. */
+.bar:not([data-state="top"]) .panel {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 252, 245, 0.8);
+  backdrop-filter: blur(12px);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bar:not([data-state="top"]) .panel {
+    background: rgba(255, 252, 245, 0.94);
+  }
+}
+
+/* Sits over the logo while compact, so a tap or Enter opens the bar. */
+.bar:not([data-state="top"]) .toggle {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  top: 2px;
+  bottom: 2px;
+  left: 50%;
+  width: 190px;
+  margin-left: -95px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.bar[data-state="open"] .toggle {
+  pointer-events: none;
+}
+
+.bar:not([data-state="top"]) .logo {
+  position: relative;
+  align-self: center;
+  font-size: 26px;
+}
+
+.bar:not([data-state="top"]) .group {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  align-items: center;
+  pointer-events: none;
+}
+
+.bar:not([data-state="top"]) .start {
+  left: 16px;
+}
+
+.bar:not([data-state="top"]) .end {
+  right: 8px;
+}
+
+.bar:not([data-state="top"]) .cart {
+  width: 36px;
+  height: 36px;
+  pointer-events: auto;
+}
+
+.bar[data-state="compact"] .link {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.bar[data-state="open"] .link {
+  pointer-events: auto;
+}
+
+/* The frame is red, so focus rings are drawn inside each control. */
+.bar:not([data-state="top"]) a:focus-visible,
+.toggle:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: -2px;
+}
+
+.bar[data-settled]:not([data-state="top"]) {
+  transition:
+    width 280ms ease-out,
+    height 280ms ease-out,
+    top 280ms ease-out;
+}
+
+.bar[data-settled][data-state="compact"] .link {
+  transition:
+    opacity 100ms ease-out,
+    visibility 0s 100ms;
+}
+
+/* Links fade in after the width has changed. */
+.bar[data-settled][data-state="open"] .link {
+  transition: opacity 280ms ease-out 280ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar:not([data-state="top"]) {
+    animation: none;
+  }
+
+  .bar[data-state] {
+    transition: none;
+  }
+
+  .bar[data-state] .link {
+    transition: none;
+  }
 }
