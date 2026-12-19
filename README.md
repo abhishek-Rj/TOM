@@ -10,6 +10,10 @@ npm run dev        # http://localhost:3000
 ```
 `npm run build && npm start` serves the production build. `npm run lint` and `npm run typecheck` check the code.
 
+## Deploy
+Hosted on Vercel (`vercel.json`). Sign in once with `vercel login`, then `vercel` for a preview
+or `vercel --prod` for the live site.
+
 ## Built with
 Next.js 16 (App Router), React 19, TypeScript and CSS Modules. No CSS framework.
 
