@@ -1,0 +1,28 @@
+/* Taste of Mom design tokens. Values are copied from the approved canvas design. */
+:root {
+  /* colour */
+  --paper: #FFFCF5;      /* page background */
+  --warm: #F6EEDD;       /* alternate section background */
+  --ink: #201915;        /* headings, body text on paper */
+  --soft: #52443A;       /* secondary text */
+  --red: #A3261D;        /* brand red: logo, sari border, buttons, links, rules */
+  --gold: #C79A2B;       /* only inside the sari border pattern */
+  --rule: #E3D2C4;       /* hairlines between list items */
+  --print: #E3CBBB;      /* hero background print outline colour */
+  /* illustration only, never for UI */
+  --indigo: #26346B;
+  --leaf: #4F7A3B;
+  --terracotta: #B4502F;
+  --turmeric: #E3A71F;
+
+  /* type */
+  --font-title: "Young Serif", serif;
+  --font-body: "Geist", sans-serif;
+  --font-logo: "Kaushan Script", cursive;
+
+  /* layout (desktop, 1440 canvas) */
+  --page-w: 1440px;
+  --border-w: 56px;      /* sari strip on each side */
+  --content-w: 1328px;   /* page width minus both strips */
+  --measure: 1100px;     /* main content column */
+}
