@@ -1,0 +1,5 @@
+.side {
+  position: relative;
+  flex: none;
+  width: var(--border-w);
+}

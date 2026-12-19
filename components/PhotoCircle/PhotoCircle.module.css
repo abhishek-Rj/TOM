@@ -1,0 +1,16 @@
+.ring {
+  box-sizing: border-box;
+  flex: none;
+  padding: 5px;
+  border: 1px solid var(--red);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
