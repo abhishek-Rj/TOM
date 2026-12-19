@@ -7,13 +7,14 @@ import styles from "./Nav.module.css";
 import { useHeaderState } from "./useHeaderState";
 
 export function Nav() {
-  const { state, settled, barRef, toggleRef, barProps, pressToggle } = useHeaderState();
+  const { state, sentinelRef, barRef, toggleRef, barProps, pressToggle } = useHeaderState();
 
   return (
     <>
       {/* Holds the header's place while it floats, so the page does not jump. */}
       <div className={styles.slot}>
-        <header ref={barRef} className={styles.bar} data-state={state} data-settled={settled || undefined} {...barProps}>
+        <div ref={sentinelRef} className={styles.sentinel} aria-hidden="true" />
+        <header ref={barRef} className={styles.bar} data-state={state} {...barProps}>
           <div className={styles.panel} aria-hidden="true" />
           <button
             ref={toggleRef}

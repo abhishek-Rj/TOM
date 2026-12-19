@@ -1,39 +1,34 @@
 import { useEffect, useRef, useState, type FocusEvent, type PointerEvent } from "react";
-import { HERO_END_ID } from "@/lib/ids";
 
 export type HeaderState = "top" | "compact" | "open";
 
 
 export function useHeaderState() {
+  const sentinelRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [floating, setFloating] = useState(false);
   const [open, setOpen] = useState(false);
-  /** True once the drop-in has finished, so later changes may transition. */
-  const [settled, setSettled] = useState(false);
-
   useEffect(() => {
-    const sentinel = document.getElementById(HERO_END_ID);
+    const sentinel = sentinelRef.current;
     if (!sentinel) return;
 
     /*
-     * The huge bottom margin makes "not intersecting" mean "scrolled past the top",
-     * so a jump from above the sentinel to below it is still reported. Between the
-     * two thresholds the state is left alone, which stops flicker.
+     * The sentinel covers the first few pixels of the page. Float once it has
+     * scrolled away, return only when all of it is back, so nothing flickers.
      */
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.intersectionRatio === 0) {
-          const bar = barRef.current;
           setFloating(true);
-          setOpen(Boolean(bar?.matches(":hover") || bar?.querySelector(":focus-visible")));
+          // Start small even if the pointer is resting on the header.
+          setOpen(Boolean(barRef.current?.querySelector(":focus-visible")));
         } else if (entry.intersectionRatio >= 0.99) {
           setFloating(false);
           setOpen(false);
-          setSettled(false);
         }
       },
-      { rootMargin: "0px 0px 100000px 0px", threshold: [0, 0.99] },
+      { threshold: [0, 0.99] },
     );
     observer.observe(sentinel);
     return () => observer.disconnect();
@@ -66,7 +61,7 @@ export function useHeaderState() {
 
   return {
     state,
-    settled,
+    sentinelRef,
     barRef,
     toggleRef,
     barProps: {
@@ -83,7 +78,6 @@ export function useHeaderState() {
       onBlur: (event: FocusEvent) => {
         if (leaves(event)) setOpen(false);
       },
-      onAnimationEnd: () => setSettled(true),
     },
     /** `fromKeyboard` toggles; a tap or click only ever opens. */
     pressToggle: (fromKeyboard: boolean) => setOpen((value) => (fromKeyboard ? !value : true)),
