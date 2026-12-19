@@ -40,3 +40,16 @@
   color: var(--red);
   font-weight: 700;
 }
+
+@media (max-width: 767.98px) {
+  /* Not designed for phones yet: stacked. */
+  .inner {
+    gap: 20px;
+    padding: 56px 20px 64px;
+  }
+
+  .button {
+    align-self: stretch;
+    justify-content: center;
+  }
+}

@@ -9,3 +9,13 @@
 .logo {
   composes: logoSmall from "../Typography/Typography.module.css";
 }
+
+@media (max-width: 767.98px) {
+  /* Not designed for phones yet: stacked and centred. */
+  .footer {
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px 20px;
+    text-align: center;
+  }
+}
