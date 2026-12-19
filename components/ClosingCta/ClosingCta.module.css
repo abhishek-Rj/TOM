@@ -1,0 +1,52 @@
+.section {
+  position: relative;
+  background: var(--red);
+  color: var(--paper);
+}
+
+.section a:focus-visible {
+  outline-color: var(--paper);
+}
+
+.strip {
+  height: 10px;
+  border-bottom: 1px solid #fffcf566;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 104px 0 112px;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 72px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.text {
+  max-width: 600px;
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.6;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  height: 56px;
+  margin-top: 8px;
+  padding: 0 36px;
+  background: var(--paper);
+  color: var(--red);
+  font-size: 17px;
+  font-weight: 700;
+}
