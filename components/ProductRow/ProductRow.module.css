@@ -14,18 +14,11 @@
 }
 
 .name {
-  margin: 0;
-  font-family: var(--font-title);
-  font-size: 30px;
-  font-weight: 400;
-  line-height: 1.15;
+  composes: productName from "../Typography/Typography.module.css";
 }
 
 .text {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.55;
-  color: var(--soft);
+  composes: smallText from "../Typography/Typography.module.css";
 }
 
 .buy {
@@ -36,16 +29,10 @@
 }
 
 .price {
-  font-family: var(--font-title);
-  font-size: 20px;
-  color: var(--red);
+  composes: price from "../Typography/Typography.module.css";
 }
 
 .add {
+  composes: textLinkSmall from "../Typography/Typography.module.css";
   padding: 12px 0;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--red);
-  text-decoration: underline;
-  text-underline-offset: 5px;
 }

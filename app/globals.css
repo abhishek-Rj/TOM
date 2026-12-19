@@ -1,17 +1,18 @@
-@import "../design/tokens.css";
-
-/* next/font renames the families, so point the tokens at its variables. */
-:root {
-  --font-title: var(--font-young-serif), serif;
-  --font-body: var(--font-geist), sans-serif;
-  --font-logo: var(--font-kaushan), cursive;
-}
+/* Layered so the next/font variables override the fallback font names in tokens. */
+@import "../design/tokens.css" layer(tokens);
 
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
 }
 
 a {

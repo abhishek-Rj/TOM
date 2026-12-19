@@ -17,18 +17,11 @@
 }
 
 .title {
-  margin: 0;
-  font-family: var(--font-title);
-  font-size: 60px;
-  font-weight: 400;
-  line-height: 1.08;
+  composes: impactTitle from "../Typography/Typography.module.css";
 }
 
 .text {
-  margin: 0;
-  font-size: 20px;
-  line-height: 1.65;
-  color: var(--soft);
+  composes: impactText from "../Typography/Typography.module.css";
 }
 
 .people {

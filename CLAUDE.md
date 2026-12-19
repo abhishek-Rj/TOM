@@ -8,7 +8,10 @@ The visual design is approved and final. Build it faithfully. Do not redesign it
 ## Stack
 - Next.js 16 (App Router, `cacheComponents` on), TypeScript, React 19, npm
 - CSS Modules plus `design/tokens.css` (imported once, in `app/globals.css`). No Tailwind, no UI kit.
-- Fonts through `next/font/google`: Young Serif (titles), Geist (body), Kaushan Script (logo only)
+- Fonts through `next/font/google` in `app/fonts.ts`: Young Serif (`--font-title`), Geist (`--font-body`),
+  Kaushan Script (`--font-logo`, logo only)
+- Text styles live in `components/Typography/Typography.module.css`. Use `composes:`; never repeat
+  size, weight, line height or text colour in a component module. Text colours: ink, soft, red, paper.
 - No `src/` directory. The repo root is the app.
 
 ## Commands
@@ -22,7 +25,7 @@ The visual design is approved and final. Build it faithfully. Do not redesign it
 
 ## Folder structure
 ```
-app/                     routes only: layout.tsx (fonts, frame), page.tsx (section order), globals.css
+app/                     routes only: layout.tsx (frame), fonts.ts, page.tsx (section order), globals.css
 components/<Name>/       one folder per component
   <Name>.tsx             the component, named export
   <Name>.module.css      its styles, if it has any
@@ -36,6 +39,7 @@ docs/                    handoff notes
 ## Components
 | Component | Owns |
 |---|---|
+| Typography | every shared text style (CSS only) |
 | SariPattern | the woven border SVG, shared by both borders |
 | SariSide / SariBand | 56px side strips / 48px and 24px bands |
 | Nav | header, logo, cart, band under the header |

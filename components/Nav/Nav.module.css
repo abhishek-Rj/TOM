@@ -17,15 +17,11 @@
 }
 
 .link {
-  padding: 12px 6px;
-  font-size: 17px;
+  composes: navLink from "../Typography/Typography.module.css";
 }
 
 .logo {
-  font-family: var(--font-logo);
-  font-size: 46px;
-  line-height: 1;
-  color: var(--red);
+  composes: logo from "../Typography/Typography.module.css";
 }
 
 .cart {

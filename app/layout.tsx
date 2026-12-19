@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, Kaushan_Script, Young_Serif } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { SariSide } from "@/components/SariSide";
+import { bodyFont, logoFont, titleFont } from "./fonts";
 import "./globals.css";
-
-const youngSerif = Young_Serif({ weight: "400", subsets: ["latin"], variable: "--font-young-serif" });
-const geist = Geist({ subsets: ["latin", "latin-ext"], variable: "--font-geist" });
-const kaushan = Kaushan_Script({ weight: "400", subsets: ["latin"], variable: "--font-kaushan" });
 
 export const metadata: Metadata = {
   title: "Taste of Mom | Homemade snacks from Bihar",
@@ -17,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${youngSerif.variable} ${geist.variable} ${kaushan.variable}`}>
+    <html lang="en" className={`${titleFont.variable} ${bodyFont.variable} ${logoFont.variable}`}>
       <body>
         <div className="frame">
           <SariSide />
