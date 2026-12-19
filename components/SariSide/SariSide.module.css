@@ -3,3 +3,30 @@
   flex: none;
   width: var(--border-w);
 }
+
+.wide,
+.narrow {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+.narrow {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  /* Above the menu veil, but taps pass through so they can close the menu. */
+  .side {
+    z-index: 6;
+    pointer-events: none;
+  }
+
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: block;
+  }
+}

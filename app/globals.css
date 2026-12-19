@@ -1,6 +1,12 @@
 /* Layered so the next/font variables override the fallback font names in tokens. */
 @import "../design/tokens.css" layer(tokens);
 
+@media (max-width: 767.98px) {
+  :root {
+    --border-w: 18px;
+  }
+}
+
 body {
   margin: 0;
   background: var(--paper);
