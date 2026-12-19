@@ -1,6 +1,6 @@
 # Taste of Mom website
 
-Landing page for tasteof.mom: traditional East Indian (mostly Bihar) homemade snacks made by rural women.
+Landing page (desktop and phone) for tasteof.mom: traditional East Indian (mostly Bihar) homemade snacks made by rural women.
 The visual design is approved and final. Build it faithfully. Do not redesign it.
 
 @AGENTS.md
@@ -20,8 +20,20 @@ The visual design is approved and final. Build it faithfully. Do not redesign it
 
 ## Source of truth, in order
 1. `design/reference/homepage.png`: the approved page at 1440 wide (2x export)
-2. `design/source/homepage.dc.html`: exact values as inline styles
+2. `design/source/homepage.dc.html` (desktop) and `design/source/mobile/` (phone: top, scrolled, menu open):
+   exact values as inline styles. `design/reference/mobile-*.png` are renders of the phone screens.
 3. The `taste-of-mom-design` skill (`.claude/skills/taste-of-mom-design/SKILL.md`): rules and tokens
+
+## Screen sizes
+- Phone: below 768px, designed at 390. Media query `(max-width: 767.98px)`.
+- Desktop: designed at 1440.
+- 768 to 1439 is **not designed**. Ask before inventing a tablet layout.
+- Phone designs exist for the header, hero, snack grid, story and best sellers. The impact, closing and
+  footer phone layouts are our assumption, listed in `PROJECT_STATUS.md`, until they are approved.
+
+## Status and next steps
+Read `PROJECT_STATUS.md` before starting and update it when a step is done. `PROMPTS.md` has the
+handoff's prompt for each step; where it disagrees with this file, this file wins.
 
 ## Folder structure
 ```
@@ -41,8 +53,9 @@ docs/                    handoff notes
 |---|---|
 | Typography | every shared text style (CSS only) |
 | SariPattern | the woven border SVG, shared by both borders |
-| SariSide / SariBand | 56px side strips / 48px and 24px bands |
-| Nav | header (`data-state` top or floating): shrinks to a centred 1040px bar on first scroll, band |
+| SariSide / SariBand | side strips (56px, phone 18px) / bands (48 and 24px, phone 26 and 18px) |
+| Nav | desktop header (`data-state` top or floating): shrinks to a centred 1040px bar on first scroll |
+| MobileNav | phone header (`data-state` top, floating or menu) with the menu sheet |
 | Hero, HeroPrint, SnackRow | headline and buttons, background print, photo row |
 | StorySection | warm section with the kitchen illustration |
 | BestSellers, ProductRow | two column list / one product |
@@ -67,7 +80,7 @@ docs/                    handoff notes
 - Don't add copy, filler or sections. No em dashes in site copy.
 - Don't import from `design/` at runtime (tokens.css is the one exception).
 - Don't set a global `box-sizing: border-box`: the design's measurements assume the browser default.
-- Don't invent phone or tablet layouts. They are not designed yet: ask first.
+- Don't invent tablet layouts, or change the desktop layout when working on phones.
 - Don't treat Sunita Devi, Kavita Kumari or Lakshmi Devi as real. They are placeholders (`lib/people.ts`).
 
 ## Commit messages
@@ -75,6 +88,6 @@ docs/                    handoff notes
 The body starts with `Type:` and lists what changed and why.
 
 ## Done means
-- Matches the reference screenshot at 1440 wide
+- Matches the reference at 1440 wide, and the phone screens at 390 wide with no horizontal scroll
 - Lighthouse accessibility 95 or higher
 - `npm run build`, `npm run lint`, `npm run typecheck` all pass

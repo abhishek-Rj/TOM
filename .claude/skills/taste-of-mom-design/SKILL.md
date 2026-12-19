@@ -41,6 +41,21 @@ Indigo #26346B, leaf #4F7A3B, terracotta #B4502F and turmeric #E3A71F appear onl
 5. **Closing** red ground, paper text. Thin 10px strip on top. h2 "Come and taste it.", paragraph (max 600), paper button with red text "Shop the snacks".
 6. **Footer** padding 36 40: logo left in 30px, one line of text right.
 
+## Navigation behaviour (desktop)
+Two states on one element, `data-state="top | floating"`. This replaces the earlier compact and open plan.
+- top: the 96px attached header with the 48px sari band under it.
+- floating: as soon as the page scrolls (about 8px) the header morphs into a detached bar, centred, 16px from the top, 1040 by 80, square corners. Every link, the 32px logo and the cart stay visible.
+The floating bar has a 16px frame drawn from the 24px sari band. Inside, paper at 80 percent with a 12px backdrop blur. No shadow. A 1px paper line outside the frame. Animate over 320ms ease out, respect prefers-reduced-motion.
+
+## Mobile (390 wide, designed)
+Phone is designed for the nav and the top of the homepage. Use the mobile layout below 768px wide. Between 768 and 1440 is not designed yet, so ask before inventing it.
+- Side sari strips are 18px, not 56px. Content sits inside them with 16 to 20px padding.
+- Header 64px: logo left (Kaushan Script 32px, red), three red lines on the right (24px wide, 2px thick, 5px gap, square ends) in a 48px tap target. A 26px sari band sits under it.
+- Hero: eyebrow 12px, h1 Young Serif 44/1.06 centred, sub 17/1.6, full width red button 52px high, "Know our story" link, then a 3 by 2 grid of 88px round photos with 11px uppercase labels. The scattered print is behind it at 60 percent opacity and scale .8.
+- Section headings 34/1.1. Product rows: 88px photo, then name Young Serif 22, origin 14/1.5, price 17 red, Add to cart 14 weight 600. Rows have a 1px rule above and 20px padding.
+- Scrolled (from the first 8px of scroll, as on desktop): floating bar, top 10px, 296 by 56, centred, 8px sari frame, blurred paper panel, logo 26px and the three lines.
+- Menu open: the same bar stretches to 342 wide and about 540 tall, still detached. The lines become a cross. Rows are Home, About Us, Products, Membership, Contact and Cart, all Young Serif 30/1.1 with 15px padding and a 1px rule between. The first five end in a red chevron, Cart ends in a red cart icon. Below them a red full width "See the snacks" button, 52px. Behind the panel, a veil of paper at 55 percent with a 5px blur (never dark). Tap outside, Escape or the cross closes it.
+
 ## Photos
 Round, 1px red ring, 5px paper gap inside the ring, `object-fit: cover`, square crop. 124px in the hero row, 152px in lists. Use real product photos from the site API. Photos are the only photographic element.
 
