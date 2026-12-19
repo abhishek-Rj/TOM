@@ -1,0 +1,1 @@
+export { HeroPrint } from "./HeroPrint";
